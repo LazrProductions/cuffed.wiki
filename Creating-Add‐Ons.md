@@ -15,7 +15,8 @@ There are headers in every class explaining exactly what it does and how to impl
 
 ***
 
-# Detailed Guide
+# Guide
+An in-depth guide into creating your custom restraint class, creating a model for it, creating an item for it, and registering it for Cuffed to load.
 
 ## Creating a custom restraint class
 
