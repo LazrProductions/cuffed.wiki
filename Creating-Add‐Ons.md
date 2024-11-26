@@ -34,7 +34,7 @@ First thing to do when creating a restraint is to create a your restraint class.
 
 <br/>
 
-### Extending an abstract restraint class
+### Creating restraint class
 
 Depending on the type of restraint you want to create, this class must extend one of the following abstract classes:
 
@@ -47,8 +47,7 @@ It's self-explanatory how these parent classes differ, the different types only 
 Read an in-depth description of the restraint class in the
 [custom restraint class in the Cuffed example add-on](https://github.com/LazrProductions/cuffed_example_addon/blob/83f786358de32c29b76319a136a7034a6d985db4/src/main/java/com/lazrproductions/cuffed_example_addon/restraints/custom/DiamondHandcuffsArmsRestraint.java#L49)
 
-
 <br/>
 
-### Implementing [IBreakableRestraint](https://github.com/LazrProductions/cuffed/blob/25b73f69b8fa9b63b43932e920163727dc57d2fc/src/main/java/com/lazrproductions/cuffed/restraints/base/IBreakableRestraint.java) or [IEnchantableRestraint](https://github.com/LazrProductions/cuffed/blob/25b73f69b8fa9b63b43932e920163727dc57d2fc/src/main/java/com/lazrproductions/cuffed/restraints/base/IEnchantableRestraint.java)
+#### Implementing [IBreakableRestraint](https://github.com/LazrProductions/cuffed/blob/25b73f69b8fa9b63b43932e920163727dc57d2fc/src/main/java/com/lazrproductions/cuffed/restraints/base/IBreakableRestraint.java) or [IEnchantableRestraint](https://github.com/LazrProductions/cuffed/blob/25b73f69b8fa9b63b43932e920163727dc57d2fc/src/main/java/com/lazrproductions/cuffed/restraints/base/IEnchantableRestraint.java)
 
