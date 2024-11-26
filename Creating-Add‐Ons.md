@@ -2,7 +2,8 @@
     <img src="https://github.com/LazrProductions/cuffed/blob/main/readme/handcuffs_large.png?raw=true" alt="cuffed logo" width = "128"/>
 </p>
 
-### Welcome to the official documentation on how to make add-ons, more specifically adding custom restraints, for Cuffed.
+### Introduction
+Welcome to the official documentation on how to make add-ons, more specifically adding custom restraints, for Cuffed.
 
 ***
 
@@ -13,5 +14,12 @@ There are headers in every class explaining exactly what it does and how to impl
 
 
 ***
+
+### Detailed Guide
+
+## Creating a custom restraint class
+
+
+
 
 
