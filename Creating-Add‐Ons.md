@@ -13,6 +13,20 @@ Welcome to the official documentation on how to make add-ons, more specifically 
 
 ***
 
+# Supported Versions
+
+> Cuffed - 1.20-1.20.1 - 1.3.3    - maven (forge): curse.maven:cuffed-899770:5937652
+
+> Lazr's Lib - All versions
+
+<br/>
+<br/>
+<br/>
+<br/>
+<br/>
+
+***
+
 Please explore the example add-on for a more hands-on documentation on the Cuffed Restraints API.
 There are headers in every class explaining exactly what it does and how to implement your own restraints. This add-on will be referenced throughout this guide.
 
