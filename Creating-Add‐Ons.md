@@ -99,6 +99,10 @@ See the [example add-on registry](https://github.com/LazrProductions/cuffed_exam
 Then after creating the registry, you simply register it with the forge event bus in your mod's main constructor.
 
 <br/>
+<br/>
+<br/>
+<br/>
+<br/>
 
 ***
 
@@ -135,6 +139,6 @@ I also plan on making breakable and enchantable restraints easier to make by rem
 I plan on adding better descriptions to all functions in the Cuffed mod, especially these base classes. 
 
 
-### End
+# End
 
 Thank you for creating add-ons for my mod, I am so excited to see what you can create!
