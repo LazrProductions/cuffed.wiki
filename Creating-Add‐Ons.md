@@ -2,7 +2,7 @@
     <img src="https://github.com/LazrProductions/cuffed/blob/main/readme/handcuffs_large.png?raw=true" alt="cuffed logo" width = "128"/>
 </p>
 
-### Introduction
+# Introduction
 Welcome to the official documentation on how to make add-ons, more specifically adding custom restraints, for Cuffed.
 
 ***
