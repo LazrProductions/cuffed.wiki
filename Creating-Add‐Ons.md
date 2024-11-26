@@ -107,6 +107,8 @@ Then after creating the registry, you simply register it with the forge event bu
 
 # Important notes
 
+### Trouble detecting custom registries
+
 As of `Cuffed 1.3.3` Cuffed has an issue detecting registries from add-ons, adding the following function to your main mod class will fix this:
 
     
@@ -131,13 +133,20 @@ then registering this event in your mod's constructor:
 
 Hopefully this will be fixed in a future version.
 
+### Debugging
 
-I also plan on making breakable and enchantable restraints easier to make by removing the need to copy-pasta the many functions these implement.
+To easily debug your custom registries, Cuffed has a debug command `/cuffed debug` with a bunch of functions to help.
 
+
+### Plans
+
+I plan on making breakable and enchantable restraints easier to make by removing the need to copy-pasta the many functions these implement.
 
 I plan on adding better descriptions to all functions in the Cuffed mod, especially the base classes.
 
 
+
+### Questions
 If you have any questions please join our [discord](https://discord.gg/pwn35yhwrG) and I'll be happy to help.
 
 
