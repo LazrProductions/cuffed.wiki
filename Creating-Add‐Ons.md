@@ -27,7 +27,7 @@ There are headers in every class explaining exactly what it does and how to impl
 ***
 
 # Guide
-An guide into creating your custom restraint class, creating a model for it, creating an item for it, and registering it for Cuffed to load.
+An guide into creating your custom restraint class, creating a model for it, creating an item for it, and registering it for Cuffed to load. This guide will be the bullet points on it, and each step will point toward the example add-on where the detail documentation is.
 
 ## Custom Restraint Class
 First thing to do when creating a restraint is to create a your restraint class. 
@@ -49,5 +49,92 @@ Read an in-depth description of the restraint class in the
 
 <br/>
 
-#### Implementing [IBreakableRestraint](https://github.com/LazrProductions/cuffed/blob/25b73f69b8fa9b63b43932e920163727dc57d2fc/src/main/java/com/lazrproductions/cuffed/restraints/base/IBreakableRestraint.java) or [IEnchantableRestraint](https://github.com/LazrProductions/cuffed/blob/25b73f69b8fa9b63b43932e920163727dc57d2fc/src/main/java/com/lazrproductions/cuffed/restraints/base/IEnchantableRestraint.java)
+**Implementing [IBreakableRestraint](https://github.com/LazrProductions/cuffed/blob/25b73f69b8fa9b63b43932e920163727dc57d2fc/src/main/java/com/lazrproductions/cuffed/restraints/base/IBreakableRestraint.java) or [IEnchantableRestraint](https://github.com/LazrProductions/cuffed/blob/25b73f69b8fa9b63b43932e920163727dc57d2fc/src/main/java/com/lazrproductions/cuffed/restraints/base/IEnchantableRestraint.java)**
 
+To make your restraint breakable and/or enchantable, you must implement [IBreakableRestraint](https://github.com/LazrProductions/cuffed/blob/25b73f69b8fa9b63b43932e920163727dc57d2fc/src/main/java/com/lazrproductions/cuffed/restraints/base/IBreakableRestraint.java) and/or [IEnchantableRestraint](https://github.com/LazrProductions/cuffed/blob/25b73f69b8fa9b63b43932e920163727dc57d2fc/src/main/java/com/lazrproductions/cuffed/restraints/base/IEnchantableRestraint.java) respectively. See the [example restraint at line 163](https://github.com/LazrProductions/cuffed_example_addon/blob/83f786358de32c29b76319a136a7034a6d985db4/src/main/java/com/lazrproductions/cuffed_example_addon/restraints/custom/DiamondHandcuffsArmsRestraint.java#L163) for detailed information on how to implement these classes.
+
+<br/>
+
+### Creating restraint item
+
+A custom restraint can use any item, the item a restraint uses is retrieved from the
+`public Item getItem();` function.
+
+Using Cuffed's abstract restraint item classes allows restraints to be enchanted with the restraint enchantments, and gives them the "X Restraint" lore when hovering over the item.
+
+* [AbstractHeadRestraintItem](https://github.com/LazrProductions/cuffed/blob/25b73f69b8fa9b63b43932e920163727dc57d2fc/src/main/java/com/lazrproductions/cuffed/items/base/AbstractArmRestraintItem.java)
+* [AbstractArmRestraintItem](https://github.com/LazrProductions/cuffed/blob/25b73f69b8fa9b63b43932e920163727dc57d2fc/src/main/java/com/lazrproductions/cuffed/items/base/AbstractHeadRestraintItem.java)
+* [AbstractLegRestraintItem](https://github.com/LazrProductions/cuffed/blob/25b73f69b8fa9b63b43932e920163727dc57d2fc/src/main/java/com/lazrproductions/cuffed/items/base/AbstractLegRestraintItem.java)
+
+
+<br/>
+
+### Creating restraint key
+
+If the restraint uses a key, the key item MUST extend [AbstractRestraintKeyItem](https://github.com/LazrProductions/cuffed/blob/25b73f69b8fa9b63b43932e920163727dc57d2fc/src/main/java/com/lazrproductions/cuffed/items/base/AbstractRestraintKeyItem.java). This item is then retrieved from the restraint class by the
+`public Item getKeyItem()` function. 
+If you do not want your restraint to have a key, returning `null` in this function will allow the restraint to be taken off by sneak-clicking the player.
+
+
+<br/>
+
+### Creating restraint model
+
+If you want your restraint to have a model rendered on the player who is restrained by it, you must create a model class similar to how you create model classes for entity models.
+
+See the [example restraint model class](https://github.com/LazrProductions/cuffed_example_addon/blob/83f786358de32c29b76319a136a7034a6d985db4/src/main/java/com/lazrproductions/cuffed_example_addon/restraints/client/model/DiamondHandcuffsArmsModel.java) for an example of what a restraint model class should look like.
+
+This model then must be referenced by a [RestraintModelInterface](https://github.com/LazrProductions/cuffed/blob/25b73f69b8fa9b63b43932e920163727dc57d2fc/src/main/java/com/lazrproductions/cuffed/restraints/client/RestraintModelInterface.java) inside your restraint class.
+**(!) IMPORTANT: this subclass MUST be annotated with `@OnlyIn(Dist.CLIENT)` to keep the model from loading server-side!**
+
+Then return your custom restraint's model class from the `public abstract Class<? extends HumanoidModel<? extends LivingEntity>> getRenderedModel();` function in this interface.
+
+
+### Registering restraints
+
+To register your custom restraints you need to create an AbstractRestraint deferred register and register it like any other forge registry.
+
+See the [example add-on registry](https://github.com/LazrProductions/cuffed_example_addon/blob/83f786358de32c29b76319a136a7034a6d985db4/src/main/java/com/lazrproductions/cuffed_example_addon/init/ModRestraints.java) for specific details.
+
+Then after creating the registry, you simply register it with the forge event bus in your mod's main constructor.
+
+<br/>
+
+***
+
+## Important notes
+
+As of `Cuffed 1.3.3` Cuffed has an issue detecting registries from add-ons, adding the following function to your main mod class will fix this:
+
+    
+
+    private void onRegister(RegisterEvent event) {
+        // Temporary fix for Cuffed not recognizing custom registries
+        IForgeRegistry<?> r = event.getForgeRegistry();
+        if(r != null && r.getValues().size() > 0 && r.getValues().toArray()[0] instanceof AbstractRestraint) {
+            if(r.getRegistryName().getNamespace().equals(MODID))
+                RestraintAPI.Registries.register(r);
+        }
+    }
+
+then registering this event in your mod's constructor:
+
+    public MyMod() {
+        ...
+    
+        // Temporary fix for Cuffed not recognizing custom registries
+        modEventBus.addListener(this::onRegister);
+    }
+
+Hopefully this will be fixed in a future version.
+
+
+I also plan on making breakable and enchantable restraints easier to make by removing the need to copy-pasta the many functions these implement.
+
+
+I plan on adding better descriptions to all functions in the Cuffed mod, especially these base classes. 
+
+
+### End
+
+Thank you for creating add-ons for my mod, I am so excited to see what you can create!
