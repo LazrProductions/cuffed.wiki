@@ -29,7 +29,7 @@ There are headers in every class explaining exactly what it does and how to impl
 # Guide
 An in-depth guide into creating your custom restraint class, creating a model for it, creating an item for it, and registering it for Cuffed to load.
 
-1. https://github.com/LazrProductions/cuffed/wiki/Creating-Add%E2%80%90Ons/_edit#introduction
+1. https://github.com/LazrProductions/cuffed/wiki/Creating-Add%E2%80%90Ons#custom-restraint-class
 
 
 ## Custom Restraint Class
