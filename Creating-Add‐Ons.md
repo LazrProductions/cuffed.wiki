@@ -14,7 +14,7 @@ Welcome to the official documentation on how to make add-ons, more specifically 
 ***
 
 Please explore the example add-on for a more hands-on documentation on the Cuffed Restraints API.
-There are headers in every class explaining exactly what it does and how to implement your own restraints. This add-on will be referenced throughout this documentation.
+There are headers in every class explaining exactly what it does and how to implement your own restraints. This add-on will be referenced throughout this guide.
 
  > [Cuffed Example Add-On](https://github.com/LazrProductions/cuffed_example_addon)
 
@@ -27,10 +27,7 @@ There are headers in every class explaining exactly what it does and how to impl
 ***
 
 # Guide
-An guide into creating your custom restraint class, creating a model for it, creating an item for it, and registering it for Cuffed to load. This guide will be the bullet points on it, and each step will point toward the example add-on where the detail documentation is.
-
-## Custom Restraint Class
-First thing to do when creating a restraint is to create a your restraint class. 
+A guide into creating your custom restraint class, creating a model for it, creating an item for it, and registering it for Cuffed to load. This guide will just be the bullet points on it, and each step will point toward the example add-on where the detailed documentation is.
 
 <br/>
 
@@ -90,6 +87,8 @@ This model then must be referenced by a [RestraintModelInterface](https://github
 Then return your custom restraint's model class from the `public abstract Class<? extends HumanoidModel<? extends LivingEntity>> getRenderedModel();` function in this interface.
 
 
+<br/>
+
 ### Registering restraints
 
 To register your custom restraints you need to create an AbstractRestraint deferred register and register it like any other forge registry.
@@ -106,7 +105,7 @@ Then after creating the registry, you simply register it with the forge event bu
 
 ***
 
-## Important notes
+# Important notes
 
 As of `Cuffed 1.3.3` Cuffed has an issue detecting registries from add-ons, adding the following function to your main mod class will fix this:
 
@@ -136,8 +135,19 @@ Hopefully this will be fixed in a future version.
 I also plan on making breakable and enchantable restraints easier to make by removing the need to copy-pasta the many functions these implement.
 
 
-I plan on adding better descriptions to all functions in the Cuffed mod, especially these base classes. 
+I plan on adding better descriptions to all functions in the Cuffed mod, especially the base classes.
 
+
+If you have any questions please join our [discord](https://discord.gg/pwn35yhwrG) and I'll be happy to help.
+
+
+<br/>
+<br/>
+<br/>
+<br/>
+<br/>
+
+***
 
 # End
 
