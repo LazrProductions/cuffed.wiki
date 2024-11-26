@@ -15,7 +15,7 @@ There are headers in every class explaining exactly what it does and how to impl
 
 ***
 
-### Detailed Guide
+# Detailed Guide
 
 ## Creating a custom restraint class
 
