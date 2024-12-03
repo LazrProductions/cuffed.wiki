@@ -15,7 +15,7 @@ Welcome to the official documentation on how to make add-ons, more specifically 
 
 # Supported Versions
 
-> Cuffed - 1.20-1.20.1 - 1.3.3    - maven (forge): curse.maven:cuffed-899770:5937652
+Cuffed - 1.3.3
 ```
 version   -   maven snippet
 1.20.1    -   curse.maven:cuffed-899770:5937652
