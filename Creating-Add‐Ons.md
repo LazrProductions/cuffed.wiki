@@ -16,14 +16,14 @@ Welcome to the official documentation on how to make add-ons, more specifically 
 # Supported Versions
 
 **Cuffed**
-<= 1.3.3
+>= 1.3.3
 ```
 version   -   maven snippet
 1.20.1    -   curse.maven:cuffed-899770:5937652
 ```
 
 **Lazr's Lib** 
-<= 1.1.1
+>= 1.1.1
 ```
 version   -   maven snippet
 1.20.1    -   curse.maven:lazrs-lib-1048285:5654672
