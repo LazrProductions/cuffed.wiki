@@ -1,5 +1,5 @@
 <p style="text-align:center;">
-    <img src="https://github.com/LazrProductions/cuffed/blob/main/readme/handcuffs_large.png?raw=true" alt="cuffed logo" width = "128"/>
+    <img src="https://raw.githubusercontent.com/LazrProductions/cuffed/refs/heads/1.20.1/readme/handcuffs_large.png" alt="cuffed logo" width = "128"/>
 </p>
 
 # Introduction
